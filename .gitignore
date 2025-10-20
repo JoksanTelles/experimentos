@@ -1,0 +1,8 @@
+.DS_Store
+
+# Directorios
+node_modules/
+.mis_archivos/
+
+# Archivos
+.env

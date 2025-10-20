@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forms.md demo</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./public/formsmd/dist/css/formsmd.min.css" />
+</head>
+<body>
+    <script src="./public/formsmd/dist/js/composer.bundle.min.js"></script>
+    <script src="./public/formsmd/dist/js/formsmd.bundle.min.js"></script>
+    <div id="form-container"></div>
+    
+    <script>
+        // Template en sintaxis Markdown-like
+        const template = `
+            #! id = contacto
+            #! post-url = /api/contact
+
+            position* = ChoiceInput(
+            | question = What's your position?
+            | choices = Product Manager, Software Engineer, Founder, Other
+            )
+            
+            ::: [{$ position $}]
+            {% if position == "Other" %}
+            positionOther* = TextInput(
+            | question = Other
+            | labelStyle = classic
+            )
+            {% endif %}
+            :::
+            
+            ---
+            |> 50%
+            
+            referralSource* = ChoiceInput(
+            | question = How did you hear about us?
+            | choices = News, Search Engine, Social Media, Recommendation
+            )
+            
+            ---
+            -> referralSource == "Recommendation"
+            |> 75%
+            
+            recommender = EmailInput(
+            | question = Who recommended you?
+            | description = We may be able to reach out to them and provide a discount for helping us out.
+            )
+        `;
+
+        // Instanciar y renderizar
+        const app = new window.Formsmd(
+        template,
+        document.getElementById('form-container')
+        );
+        app.init();
+    </script>
+</body>
+</html>
